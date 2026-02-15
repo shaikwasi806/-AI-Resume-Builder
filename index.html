@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KodNest Premium - Job Notification Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app-root">
+    <header class="top-nav">
+      <div class="brand">
+        <span class="brand-title">KodNest Premium</span>
+        <span class="brand-subtitle">Job Notification Tracker</span>
+      </div>
+
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+      </button>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#/dashboard" class="nav-link" data-path="/dashboard">Dashboard</a>
+        <a href="#/saved" class="nav-link" data-path="/saved">Saved</a>
+        <a href="#/digest" class="nav-link" data-path="/digest">Digest</a>
+        <a href="#/settings" class="nav-link" data-path="/settings">Settings</a>
+        <a href="#/proof" class="nav-link" data-path="/proof">Proof</a>
+        <a href="#/jt/07-test" class="nav-link" data-path="/jt/07-test">Test</a>
+        <a href="#/jt/08-ship" class="nav-link" data-path="/jt/08-ship">Ship</a>
+      </nav>
+    </header>
+
+    <main class="page-shell">
+      <!-- Landing / root route -->
+      <section id="view-landing" class="page-content route-view">
+        <div class="landing-hero">
+          <h1 class="page-heading">Stop Missing The Right Jobs.</h1>
+          <p class="page-subtext">
+            Precision-matched job discovery delivered daily at 9AM.
+          </p>
+          <div class="landing-cta-row">
+            <a href="#/settings" class="primary-cta">Start Tracking</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- /dashboard -->
+      <section id="view-dashboard" class="page-content route-view" hidden>
+        <h1 class="page-heading">Dashboard</h1>
+        <p class="page-subtext">
+          A calm, focused view of roles that fit where you are right now.
+        </p>
+
+        <div id="prefs-banner" class="prefs-banner" hidden>
+          Set your preferences to activate intelligent matching.
+        </div>
+
+        <section class="filter-shell" aria-label="Job filters">
+          <div class="filter-row">
+            <div class="filter-field filter-field--wide">
+              <label class="filter-label" for="filter-keyword">Keyword</label>
+              <input id="filter-keyword" class="filter-input" type="text" placeholder="Search by title or company" />
+            </div>
+
+            <div class="filter-field">
+              <label class="filter-label" for="filter-location">Location</label>
+              <select id="filter-location" class="filter-select">
+                <option value="all">Any location</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Pune">Pune</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Gurugram">Gurugram</option>
+                <option value="Noida">Noida</option>
+                <option value="Remote - India">Remote - India</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label class="filter-label" for="filter-mode">Mode</label>
+              <select id="filter-mode" class="filter-select">
+                <option value="all">Any mode</option>
+                <option value="Remote">Remote</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="Onsite">Onsite</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-field">
+              <label class="filter-label" for="filter-experience">Experience</label>
+              <select id="filter-experience" class="filter-select">
+                <option value="all">Any level</option>
+                <option value="Fresher">Fresher</option>
+                <option value="0-1">0-1 years</option>
+                <option value="1-3">1-3 years</option>
+                <option value="3-5">3-5 years</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label class="filter-label" for="filter-source">Source</label>
+              <select id="filter-source" class="filter-select">
+                <option value="all">Any source</option>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="Naukri">Naukri</option>
+                <option value="Indeed">Indeed</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label class="filter-label" for="filter-status">Status</label>
+              <select id="filter-status" class="filter-select">
+                <option value="all">All Statuses</option>
+                <option value="Not Applied">Not Applied</option>
+                <option value="Applied">Applied</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Selected">Selected</option>
+              </select>
+            </div>
+
+
+            <div class="filter-field">
+              <label class="filter-label" for="filter-sort">Sort</label>
+              <select id="filter-sort" class="filter-select">
+                <option value="latest">Latest first</option>
+                <option value="score">Match score</option>
+                <option value="salary">Salary (high to low)</option>
+                <option value="oldest">Oldest first</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-row filter-row--inline-end">
+            <label class="toggle-only-matches">
+              <input id="filter-only-matches" type="checkbox" />
+              <span>Show only jobs above my threshold</span>
+            </label>
+          </div>
+        </section>
+
+        <section id="dashboard-jobs" class="jobs-grid" aria-live="polite"></section>
+
+        <p id="dashboard-empty" class="jobs-empty-note" hidden>
+          No roles match your criteria. Adjust filters or lower threshold.
+        </p>
+      </section>
+
+      <!-- /settings -->
+      <section id="view-settings" class="page-content route-view" hidden>
+        <h1 class="page-heading">Settings</h1>
+        <p class="page-subtext">
+          Shape how Job Notification Tracker discovers opportunities for you. These preferences drive your match scores
+          on the dashboard.
+        </p>
+
+        <form class="settings-form" aria-label="Job tracking preferences">
+          <div class="field-group">
+            <label class="field-label" for="field-role-keywords">Role keywords</label>
+            <p class="field-hint">
+              Comma-separated titles you want this tracker to focus on.
+            </p>
+            <input id="field-role-keywords" class="field-input" type="text"
+              placeholder="E.g. Java Developer, SDE Intern, Backend Engineer" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="field-preferred-locations">Preferred locations</label>
+            <p class="field-hint">
+              Choose cities that feel like a good fit. Hold Ctrl (or Cmd) to select multiple.
+            </p>
+            <select id="field-preferred-locations" class="field-input field-select" multiple size="6">
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Pune">Pune</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Gurugram">Gurugram</option>
+              <option value="Noida">Noida</option>
+              <option value="Remote - India">Remote - India</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Preferred mode</span>
+            <p class="field-hint">
+              You can choose more than one way of working.
+            </p>
+            <div class="field-options">
+              <label class="option-pill">
+                <input type="checkbox" name="preferred-mode" value="Remote" />
+                <span>Remote</span>
+              </label>
+              <label class="option-pill">
+                <input type="checkbox" name="preferred-mode" value="Hybrid" />
+                <span>Hybrid</span>
+              </label>
+              <label class="option-pill">
+                <input type="checkbox" name="preferred-mode" value="Onsite" />
+                <span>Onsite</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="field-experience-level">Experience level</label>
+            <p class="field-hint">
+              The seniority band you want this tracker to pay attention to.
+            </p>
+            <select id="field-experience-level" class="field-input field-select">
+              <option value="">Any level</option>
+              <option value="Fresher">Fresher</option>
+              <option value="0-1">0-1 years</option>
+              <option value="1-3">1-3 years</option>
+              <option value="3-5">3-5 years</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="field-skills">Skills</label>
+            <p class="field-hint">
+              Comma-separated skills you want this tracker to lean towards.
+            </p>
+            <input id="field-skills" class="field-input" type="text"
+              placeholder="E.g. React, Spring Boot, SQL, Data Analysis" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="field-min-score">Minimum match score</label>
+            <p class="field-hint">
+              Jobs above this threshold will be highlighted as strong matches.
+            </p>
+            <div class="slider-row">
+              <input id="field-min-score" class="field-slider" type="range" min="0" max="100" step="5" value="40" />
+              <span id="field-min-score-value" class="slider-value">40</span>
+            </div>
+          </div>
+
+          <div class="settings-actions">
+            <button type="button" id="save-preferences" class="primary-cta">
+              Save preferences
+            </button>
+            <span id="preferences-saved-note" class="settings-save-note" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- /saved -->
+      <section id="view-saved" class="page-content route-view" hidden>
+        <h1 class="page-heading">Saved</h1>
+        <div id="saved-empty" class="empty-card">
+          <h2 class="empty-heading">Your shortlist lives here.</h2>
+          <p class="empty-copy">
+            You haven&apos;t saved any roles yet. As you explore opportunities, this space will become your focused list
+            of roles that truly matter.
+          </p>
+        </div>
+
+        <section id="saved-jobs" class="jobs-grid" aria-live="polite"></section>
+      </section>
+
+      <!-- /digest -->
+      <section id="view-digest" class="page-content route-view" hidden>
+        <h1 class="page-heading">Digest</h1>
+        <div class="empty-card">
+          <h2 class="empty-heading">Your 9AM briefing is almost ready.</h2>
+          <p class="empty-copy">
+            Daily digests will collect the most relevant roles for you here. The logic behind this feed will be added in
+            the next step.
+          </p>
+        </div>
+      </section>
+
+      <!-- /proof -->
+      <section id="view-proof" class="page-content route-view" hidden>
+        <h1 class="page-heading">Proof</h1>
+        <div class="empty-card">
+          <h2 class="empty-heading">Artifact collection placeholder.</h2>
+          <p class="empty-copy">
+            This space will capture evidence of how well your job tracking is working — case studies, outcomes, and
+            signals of fit — in a later phase.
+          </p>
+        </div>
+      </section>
+
+      <!-- /jt/07-test -->
+      <section id="view-test" class="page-content route-view" hidden>
+        <h1 class="page-heading">Test Checklist</h1>
+        <p class="page-subtext">
+          Verify the integrity of Job Notification Tracker before final deployment.
+        </p>
+
+        <div id="test-summary" class="test-summary-card"></div>
+
+        <div id="test-checklist" class="test-checklist-grid"></div>
+
+        <div class="test-actions">
+          <button id="reset-tests" class="secondary-btn">Reset Test Status</button>
+        </div>
+      </section>
+
+      <!-- /jt/08-ship -->
+      <section id="view-ship" class="page-content route-view" hidden>
+        <h1 class="page-heading">Ready to Ship</h1>
+        <div class="ship-card">
+          <h2 class="ship-heading">Launch Sequence Complete</h2>
+          <p class="ship-copy">
+            All 10 verification tests have passed. The system is stable, high-performance, and adheres to the KodNest
+            Premium design system.
+          </p>
+          <div class="ship-badge">Ready for Production</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Job detail modal -->
+    <div id="job-modal" class="modal-backdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" type="button" aria-label="Close details">
+          ×
+        </button>
+
+        <h2 id="modal-title" class="modal-title"></h2>
+        <p class="modal-company"></p>
+        <p class="modal-meta"></p>
+
+        <p class="modal-description"></p>
+
+        <div class="modal-skills" aria-label="Skills"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" data-modal-close="true">
+            Close
+          </button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="primary-cta modal-apply">
+            Apply
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "kodnest-premium-build-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Route shell and navigation for KodNest Premium Job Notification Tracker.",
+  "scripts": {
+    "start": "serve ."
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
+
